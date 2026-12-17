@@ -16,7 +16,7 @@ GATE = json.loads((ROOT / "quality_gate.json").read_text())
 
 @pytest.fixture(scope="session")
 def clf():
-    if "acoimbra001" in CFG["model_repo"]:
+    if "YOUR_HF_USERNAME" in CFG["model_repo"]:
         pytest.fail("Edit model_config.json first: replace YOUR_HF_USERNAME with your Hugging Face user name.")
     return LeafClassifier.from_config()
 
